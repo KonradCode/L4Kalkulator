@@ -70,6 +70,8 @@ __recovery/
 *.xlsx
 backup/
 lib/
+starocie/
+*.lps
 
 
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss

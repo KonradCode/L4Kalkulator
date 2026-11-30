@@ -4,22 +4,17 @@ unit wersja;
 
 interface
 
-{ TWersja }
-
 type
   { TAppVersion }
   TAppVersion = class
   private
-    class var FVersion: string; // Statyczne pole do przechowywania wersji
-    class function RetrieveVersion: string; // Prywatna metoda pobierająca wersję z zasobów
+    class var FVersion: string;
+    class function RetrieveVersion: string;
   public
-    class function GetVersion: string; // Publiczna metoda zwracająca wersję
+    class function GetVersion: string;
   end;
 
-
-
 implementation
-
 
 uses
   Windows, SysUtils;
@@ -28,32 +23,31 @@ uses
 
 class function TAppVersion.RetrieveVersion: string;
 var
+  ExePath: UnicodeString;
   InfoSize, Wnd: DWORD;
   VerBuf: Pointer;
-  VerSize: DWORD;
-  VerValue: Pointer;
-  FixedFileInfo: PVSFixedFileInfo;
+  VerSize: UINT;
+  VerValue: PVSFixedFileInfo;
 begin
-  Result := '';
-  InfoSize := GetFileVersionInfoSize(PChar(ParamStr(0)), Wnd);
-  if InfoSize = 0 then Exit;
+  Result := '1.0.1';
+  ExePath := UnicodeString(ParamStr(0));
+  Wnd := 0;
+  InfoSize := GetFileVersionInfoSizeW(PWideChar(ExePath), Wnd);
+  if InfoSize = 0 then
+    Exit;
 
   GetMem(VerBuf, InfoSize);
   try
-    if GetFileVersionInfo(PChar(ParamStr(0)), Wnd, InfoSize, VerBuf) then
+    if GetFileVersionInfoW(PWideChar(ExePath), Wnd, InfoSize, VerBuf) then
     begin
-      if VerQueryValue(VerBuf, '\', VerValue, VerSize) then
+      VerValue := nil;
+      VerSize := 0;
+      if VerQueryValueW(VerBuf, '\', Pointer(VerValue), VerSize) and Assigned(VerValue) then
       begin
-        FixedFileInfo := PVSFixedFileInfo(VerValue);
-        with FixedFileInfo^ do
-        begin
-          Result := Format('%d.%d.%d.%d', [
-            HiWord(dwFileVersionMS),
-            LoWord(dwFileVersionMS),
-            HiWord(dwFileVersionLS),
-            LoWord(dwFileVersionLS)
-          ]);
-        end;
+        with VerValue^ do
+          Result := Format('%d.%d.%d.%d', [HiWord(dwFileVersionMS),
+            LoWord(dwFileVersionMS), HiWord(dwFileVersionLS),
+            LoWord(dwFileVersionLS)]);
       end;
     end;
   finally
@@ -63,14 +57,9 @@ end;
 
 class function TAppVersion.GetVersion: string;
 begin
-  // Jeśli wersja nie jest jeszcze załGetVersionadowana, pobierz ją
   if FVersion = '' then
     FVersion := RetrieveVersion;
   Result := FVersion;
 end;
 
-//begin
-//  Writeln('Wersja aplikacji: ', TAppVersion.GetVersion);
 end.
-
-

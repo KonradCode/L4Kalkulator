@@ -19,8 +19,8 @@ uses
 begin
 
   RequireDerivedFormResource := True;
-  Application.Title:='L4Kalkulator';
   Application.Scaled:=True;
+  Application.Title:='L4Kalkulator';
   Application.Initialize;
   Application.CreateForm(TForm1, Form1);
   Application.Run;

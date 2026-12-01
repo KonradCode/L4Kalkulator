@@ -1,14 +1,17 @@
 ---
 trigger: model_decision
-description: Zasady pisania, budowania i testowania projektów w Lazarus 4 / Free Pascal (tryb objfpc, lazbuild, FPCUnit). Używaj przy każdej pracy nad kodem Pascal/Lazarus, LCL, formularzami .lfm, testami FPCUnit lub przy tworzeniu nowych projektów w tym środowisku.
+description: Zasady pisania, budowania i testowania projektów w Lazarus / Free Pascal (tryb objfpc, lazbuild, FPCUnit). Używaj przy każdej pracy nad kodem Pascal/Lazarus, LCL, formularzami .lfm, testami FPCUnit lub przy tworzeniu nowych projektów w tym środowisku.
 ---
 
-# Zasady pracy w Lazarus 4 / Free Pascal (`objfpc`)
+# Zasady pracy w Lazarus / Free Pascal (`objfpc`)
 
 ## Środowisko i budowanie
-- Środowisko docelowe to **Lazarus 4** zainstalowany w `C:\lazarus4`.
-- Do kompilacji i weryfikacji projektów (`.lpi`) oraz pakietów (`.lpk`) używaj:
-  `C:\lazarus4\lazbuild.exe <plik.lpi>`
+- **Nie zapisuj w repozytorium na sztywno ścieżek do lokalnej instalacji Lazarusa** (np. `C:\lazarus4`, `C:\lazarus3_8`).
+- Lokalizacja `lazbuild.exe` jest wyszukiwana jednorazowo i zapisywana lokalnie w ignorowanym przez Git pliku `.lazbuild.local` przez skrypt `.\znajdz_lazarusa.ps1`:
+  - jeśli `.lazbuild.local` już istnieje i wskazuje na istniejący `lazbuild.exe`, używaj go bezpośrednio bez ponownego skanowania systemu,
+  - w przeciwnym razie uruchom `powershell -ExecutionPolicy Bypass -File .\znajdz_lazarusa.ps1` (który sprawdza kolejno: `$env:LAZBUILD` / `$env:LAZARUS_DIR`, `PATH`, uruchomiony proces `lazarus.exe`, `%LOCALAPPDATA%\lazarus\environmentoptions.xml`, rejestr Windows oraz `C:\lazarus*` / `Program Files\Lazarus*` i zapisuje wynik w `.lazbuild.local`; do wymuszenia ponownego wyszukania służy `-Refresh`).
+- Do kompilacji wydań używaj `.\buduj.ps1` (korzysta z `.lazbuild.local` / `znajdz_lazarusa.ps1`), a do bezpośredniej weryfikacji projektów (`.lpi`) i pakietów (`.lpk`) używaj wykrytego lokalnie narzędzia:
+  `<ścieżka_do_lazbuild.exe> <plik.lpi>`
 - Jeśli używasz niestandardowego katalogu konfiguracji IDE (zamiast domyślnego profilu użytkownika), przekazuj `--pcp="<ścieżka>"`.
 - Po każdej istotnej zmianie w kodzie sprawdź kompilację przez `lazbuild.exe` — nie kończ zadania z błędami kompilacji.
 - Jeśli na Windowsie `lazbuild.exe` nie może nadpisać pliku `.exe`, poinformuj użytkownika, że uruchomiona aplikacja (np. z IDE Lazarusa) blokuje plik wykonywalny.
@@ -19,7 +22,7 @@ description: Zasady pisania, budowania i testowania projektów w Lazarus 4 / Fre
   - przy referencjach do procedur/metod używaj operatora `@` (np. `Button1.OnClick := @Button1Click;`),
   - do typów generycznych używaj `specialize` / `generic` zgodnie z trybem `objfpc` (lub modułów `fgl` / `Generics.Collections` w sposób poprawny dla `objfpc`),
   - pamiętaj, że `Result` jest dostępny w funkcjach przy `{$mode objfpc}`, a `string` przy `{$H+}` to `AnsiString` przechowujący **UTF-8**.
-- Nie używaj konstrukcji typowych wyłącznie dla nowszych wersji Delphi, jeśli nie kompilują się w FPC dostarczanym z Lazarusem 4.
+- Nie używaj konstrukcji typowych wyłącznie dla nowszych wersji Delphi, jeśli nie kompilują się w FPC dostarczanym z lokalnym Lazarusem.
 
 ## Standardy LCL, UTF-8 i zarządzanie pamięcią
 - W LCL teksty są zakodowane w **UTF-8**. Do operacji na ciągach znaków i ścieżkach plików używaj `LazUTF8` oraz `LazFileUtils` (np. `UTF8Length`, `FileExistsUTF8`, `AppendPathDelim`) zamiast przestarzałych funkcji ANSI.

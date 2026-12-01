@@ -15,12 +15,20 @@ Program okienkowy dla systemu Windows (Lazarus / Free Pascal) do wyliczania wyp�
 
 ## Budowanie i testy
 
+Projekt nie przechowuje w Git ścieżki do lokalnej instalacji Lazarusa. Przy pierwszym uruchomieniu skrypt [znajdz_lazarusa.ps1](znajdz_lazarusa.ps1) wykrywa lokalny `lazbuild.exe` i zapisuje jego ścieżkę w pliku `.lazbuild.local` (ignorowanym przez `.gitignore`). Kolejne uruchomienia odczytują ją bezpośrednio z `.lazbuild.local` bez ponownego wyszukiwania (odświeżenie wymusza flaga `-Refresh` / `-RefreshLazbuild`).
+
 - Kompilacja wydań 32-bit i 64-bit:
   ```powershell
   .\buduj.ps1
   ```
+  Opcjonalnie z ręcznym wskazaniem lub ponownym wyszukaniem `lazbuild.exe`:
+  ```powershell
+  .\buduj.ps1 -LazbuildPath "C:\sciezka\do\lazbuild.exe"
+  .\buduj.ps1 -RefreshLazbuild
+  ```
 - Kompilacja i uruchomienie testów jednostkowych (`FPCUnit`):
   ```powershell
-  C:\lazarus4\lazbuild.exe -B tests\testrunner.lpi
+  $lazbuild = .\znajdz_lazarusa.ps1
+  & $lazbuild -B tests\testrunner.lpi
   .\tests\testrunner.exe --all --format=plain
   ```

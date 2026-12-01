@@ -1,15 +1,19 @@
 param(
-    [switch]$NoBump
+    [switch]$NoBump,
+    [string]$LazbuildPath,
+    [switch]$RefreshLazbuild
 )
 
 $ErrorActionPreference = "Stop"
+
 $rootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $lpiPath = Join-Path $rootDir "project1.lpi"
-$lazbuild = "C:\lazarus4\lazbuild.exe"
 
-if (-not (Test-Path $lazbuild)) {
-    throw "Nie znaleziono lazbuild.exe: $lazbuild"
-}
+$findParams = @{}
+if ($LazbuildPath) { $findParams["LazbuildPath"] = $LazbuildPath }
+if ($RefreshLazbuild) { $findParams["Refresh"] = $true }
+$lazbuild = & (Join-Path $rootDir "znajdz_lazarusa.ps1") @findParams
+Write-Host "Uzywam lazbuild: $lazbuild" -ForegroundColor DarkGray
 
 if (-not $NoBump) {
     $content = Get-Content -Path $lpiPath -Raw -Encoding UTF8

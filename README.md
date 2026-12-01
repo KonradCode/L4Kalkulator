@@ -2,7 +2,7 @@
 
 Program okienkowy dla systemu Windows (Lazarus / Free Pascal) do wyliczania wypłaty z uwzględnieniem pobytu na L4.
 
-![image](https://github.com/user-attachments/assets/98105334-36e7-451a-ae00-c2917ec2dfa1)
+![L4 Kalkulator](docs/screenshot.png)
 
 ## Założenia obliczeń
 

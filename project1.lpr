@@ -11,6 +11,7 @@ uses
   Interfaces, // this includes the LCL widgetset
   Forms,
   OknoGlowne,
+  oknozakresdni,
   podatek,
   L4, wersja;
 

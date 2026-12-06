@@ -1,365 +1,934 @@
 object Form1: TForm1
   Left = 444
-  Height = 428
-  Top = 209
-  Width = 660
+  Height = 736
+  Top = 100
+  Width = 680
   Caption = 'L4 Kalkulator'
-  ClientHeight = 428
-  ClientWidth = 660
-  Constraints.MinHeight = 392
-  Constraints.MinWidth = 540
+  ClientHeight = 736
+  ClientWidth = 680
+  Constraints.MinHeight = 440
+  Constraints.MinWidth = 580
   DesignTimePPI = 120
   OnCreate = FormCreate
   OnResize = FormResize
   LCLVersion = '2.2.6.0'
-  object ScrollBox1: TScrollBox
+  object PageControl1: TPageControl
     Left = 0
-    Height = 399
+    Height = 707
     Top = 0
-    Width = 660
-    HorzScrollBar.Page = 640
-    VertScrollBar.Page = 386
+    Width = 680
+    ActivePage = TabJedenMiesiac
     Align = alClient
-    BorderStyle = bsNone
-    ClientHeight = 399
-    ClientWidth = 660
+    TabIndex = 0
     TabOrder = 0
-    object GroupBox1: TGroupBox
-      Left = 0
-      Height = 172
-      Top = 0
-      Width = 660
-      Align = alTop
-      Caption = 'Podstawa wyliczenia'
-      ClientHeight = 147
-      ClientWidth = 656
-      Font.Style = [fsBold]
-      ParentFont = False
-      TabOrder = 0
-      object Label1: TLabel
-        Left = 10
-        Height = 20
-        Top = 10
-        Width = 90
-        Caption = 'Pensja brutto'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditPensjaBrutto: TEdit
-        Left = 160
-        Height = 28
-        Top = 4
-        Width = 120
-        Alignment = taRightJustify
-        OnExit = PustyStringNaZero
-        ParentFont = False
+    OnChange = PageControl1Change
+    object TabJedenMiesiac: TTabSheet
+      Caption = 'Jeden miesiąc'
+      ClientHeight = 674
+      ClientWidth = 672
+      object ScrollBox1: TScrollBox
+        Left = 0
+        Height = 674
+        Top = 0
+        Width = 672
+        HorzScrollBar.Page = 652
+        VertScrollBar.Page = 396
+        Align = alClient
+        BorderStyle = bsNone
+        ClientHeight = 674
+        ClientWidth = 672
         TabOrder = 0
-        Text = '0'
-      end
-      object Label4: TLabel
-        Left = 10
-        Height = 20
-        Top = 42
-        Width = 74
-        Caption = 'Ilość dni L4'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditL4Dni: TEdit
-        Left = 160
-        Height = 28
-        Top = 36
-        Width = 120
-        Alignment = taRightJustify
-        NumbersOnly = True
-        OnExit = EditL4DniExit
-        ParentFont = False
-        TabOrder = 1
-        Text = '0'
-      end
-      object Label2: TLabel
-        Left = 10
-        Height = 20
-        Top = 74
-        Width = 232
-        Caption = 'Dodatek motywacyjny (25+) brutto'
-        ParentColor = False
-        ParentFont = False
-      end
-      object ComboBoxDodatekMotyw: TComboBox
-        Left = 280
-        Height = 28
-        Top = 68
-        Width = 130
-        ItemHeight = 20
-        ItemIndex = 0
-        Items.Strings = (
-          '0'
-          '1500'
-          '2500'
-        )
-        OnExit = PustyStringNaZero
-        ParentFont = False
-        TabOrder = 2
-        Text = '0'
-      end
-      object ButtonOblicz: TButton
-        Left = 10
-        Height = 32
-        Hint = 'Oblicz wypłatę'
-        Top = 106
-        Width = 474
-        Anchors = [akTop, akLeft, akRight]
-        Caption = 'Oblicz'
-        Default = True
-        OnClick = ButtonObliczClick
-        TabOrder = 3
-      end
-      object ButtonWyczysc: TButton
-        Left = 492
-        Height = 32
-        Hint = 'Wyczyść dane'
-        Top = 106
-        Width = 154
-        Anchors = [akTop, akRight]
-        Caption = 'Wyczyść dane'
-        Font.Style = [fsBold]
-        OnClick = ButtonWyczyscClick
-        ParentFont = False
-        TabOrder = 4
+        object GroupBox1: TGroupBox
+          Left = 0
+          Height = 172
+          Top = 0
+          Width = 672
+          Align = alTop
+          Caption = 'Podstawa wyliczenia'
+          ClientHeight = 147
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          object Label1: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 90
+            Caption = 'Pensja brutto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditPensjaBrutto: TEdit
+            Left = 160
+            Height = 28
+            Top = 4
+            Width = 120
+            Alignment = taRightJustify
+            OnExit = PustyStringNaZero
+            ParentFont = False
+            TabOrder = 0
+            Text = '0'
+          end
+          object Label4: TLabel
+            Left = 10
+            Height = 20
+            Top = 42
+            Width = 74
+            Caption = 'Ilość dni L4'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditL4Dni: TEdit
+            Left = 160
+            Height = 28
+            Top = 36
+            Width = 120
+            Alignment = taRightJustify
+            NumbersOnly = True
+            OnExit = EditL4DniExit
+            ParentFont = False
+            TabOrder = 1
+            Text = '0'
+          end
+          object ButtonL4Kalendarz: TButton
+            Left = 290
+            Height = 28
+            Hint = 'Wylicz ilość dni L4 z kalendarza'
+            Top = 36
+            Width = 120
+            Caption = 'Z kalendarza...'
+            OnClick = ButtonL4KalendarzClick
+            ParentFont = False
+            ParentShowHint = False
+            ShowHint = True
+            TabOrder = 2
+          end
+          object Label2: TLabel
+            Left = 10
+            Height = 20
+            Top = 74
+            Width = 232
+            Caption = 'Dodatek motywacyjny (25+) brutto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object ComboBoxDodatekMotyw: TComboBox
+            Left = 280
+            Height = 28
+            Top = 68
+            Width = 130
+            ItemHeight = 20
+            ItemIndex = 0
+            Items.Strings = (
+              '0'
+              '1500'
+              '2500'
+            )
+            OnExit = PustyStringNaZero
+            ParentFont = False
+            TabOrder = 3
+            Text = '0'
+          end
+          object ButtonOblicz: TButton
+            Left = 10
+            Height = 32
+            Hint = 'Oblicz wypłatę'
+            Top = 106
+            Width = 486
+            Anchors = [akTop, akLeft, akRight]
+            Caption = 'Oblicz'
+            Default = True
+            OnClick = ButtonObliczClick
+            TabOrder = 4
+          end
+          object ButtonWyczysc: TButton
+            Left = 504
+            Height = 32
+            Hint = 'Wyczyść dane'
+            Top = 106
+            Width = 154
+            Anchors = [akTop, akRight]
+            Caption = 'Wyczyść dane'
+            Font.Style = [fsBold]
+            OnClick = ButtonWyczyscClick
+            ParentFont = False
+            TabOrder = 5
+          end
+        end
+        object GroupBox5: TGroupBox
+          Left = 0
+          Height = 94
+          Top = 172
+          Width = 672
+          Align = alTop
+          Caption = 'L4 potrącenia Brutto'
+          ClientHeight = 69
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 1
+          object Label19: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 127
+            Caption = 'Potrącenie z pensji'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditPensjaPotraceniaBrutto: TEdit
+            Left = 264
+            Height = 28
+            Top = 4
+            Width = 120
+            Alignment = taRightJustify
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 0
+            Text = '0'
+          end
+          object Label3: TLabel
+            Left = 10
+            Height = 20
+            Top = 42
+            Width = 139
+            Caption = 'Potrącenie z dodatku'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditDodatekPotraceniaBrutto: TEdit
+            Left = 264
+            Height = 28
+            Top = 36
+            Width = 120
+            Alignment = taRightJustify
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 1
+            Text = '0'
+          end
+        end
+        object GroupBox2: TGroupBox
+          Left = 0
+          Height = 130
+          Top = 266
+          Width = 672
+          Align = alTop
+          Caption = 'Pensja Netto'
+          ClientHeight = 105
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 2
+          object Label7: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 83
+            Caption = 'Pensja Netto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object Label8: TLabel
+            Left = 262
+            Height = 20
+            Top = 10
+            Width = 40
+            Anchors = [akTop, akRight]
+            Caption = 'I próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditPensjaNetto1: TEdit
+            Left = 312
+            Height = 28
+            Top = 4
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 0
+            Text = '0'
+          end
+          object Label10: TLabel
+            Left = 454
+            Height = 20
+            Top = 10
+            Width = 44
+            Anchors = [akTop, akRight]
+            Caption = 'II próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditPensjaNetto2: TEdit
+            Left = 508
+            Height = 28
+            Top = 4
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 1
+            Text = '0'
+          end
+          object Label5: TLabel
+            Left = 10
+            Height = 20
+            Top = 42
+            Width = 147
+            Caption = 'Dodatek motywacyjny'
+            ParentColor = False
+            ParentFont = False
+          end
+          object Label9: TLabel
+            Left = 262
+            Height = 20
+            Top = 42
+            Width = 40
+            Anchors = [akTop, akRight]
+            Caption = 'I próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditDodatekNetto1: TEdit
+            Left = 312
+            Height = 28
+            Top = 36
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 2
+            Text = '0'
+          end
+          object Label11: TLabel
+            Left = 454
+            Height = 20
+            Top = 42
+            Width = 44
+            Anchors = [akTop, akRight]
+            Caption = 'II próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditDodatekNetto2: TEdit
+            Left = 508
+            Height = 28
+            Top = 36
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 3
+            Text = '0'
+          end
+          object LabelRazemNetto: TLabel
+            Left = 10
+            Height = 20
+            Top = 74
+            Width = 85
+            Caption = 'Razem netto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object LabelRazem1: TLabel
+            Left = 262
+            Height = 20
+            Top = 74
+            Width = 40
+            Anchors = [akTop, akRight]
+            Caption = 'I próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditRazemNetto1: TEdit
+            Left = 312
+            Height = 28
+            Top = 68
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 4
+            Text = '0'
+          end
+          object LabelRazem2: TLabel
+            Left = 454
+            Height = 20
+            Top = 74
+            Width = 44
+            Anchors = [akTop, akRight]
+            Caption = 'II próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditRazemNetto2: TEdit
+            Left = 508
+            Height = 28
+            Top = 68
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 5
+            Text = '0'
+          end
+        end
       end
     end
-    object GroupBox5: TGroupBox
-      Left = 0
-      Height = 94
-      Top = 172
-      Width = 660
-      Align = alTop
-      Caption = 'L4 potrącenia Brutto'
-      ClientHeight = 69
-      ClientWidth = 656
-      Font.Style = [fsBold]
-      ParentFont = False
-      TabOrder = 1
-      object Label19: TLabel
-        Left = 10
-        Height = 20
-        Top = 10
-        Width = 127
-        Caption = 'Potrącenie z pensji'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditPensjaPotraceniaBrutto: TEdit
-        Left = 264
-        Height = 28
-        Top = 4
-        Width = 120
-        Alignment = taRightJustify
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
+    object TabZakres: TTabSheet
+      Caption = 'Zakres miesięcy'
+      ClientHeight = 674
+      ClientWidth = 672
+      object ScrollBoxZakres: TScrollBox
+        Left = 0
+        Height = 674
+        Top = 0
+        Width = 672
+        HorzScrollBar.Page = 652
+        VertScrollBar.Page = 666
+        Align = alClient
+        BorderStyle = bsNone
+        ClientHeight = 674
+        ClientWidth = 672
         TabOrder = 0
-        Text = '0'
-      end
-      object Label3: TLabel
-        Left = 10
-        Height = 20
-        Top = 42
-        Width = 139
-        Caption = 'Potrącenie z dodatku'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditDodatekPotraceniaBrutto: TEdit
-        Left = 264
-        Height = 28
-        Top = 36
-        Width = 120
-        Alignment = taRightJustify
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 1
-        Text = '0'
-      end
-    end
-    object GroupBox2: TGroupBox
-      Left = 0
-      Height = 130
-      Top = 266
-      Width = 660
-      Align = alTop
-      Caption = 'Pensja Netto'
-      ClientHeight = 105
-      ClientWidth = 656
-      Font.Style = [fsBold]
-      ParentFont = False
-      TabOrder = 2
-      object Label7: TLabel
-        Left = 10
-        Height = 20
-        Top = 10
-        Width = 83
-        Caption = 'Pensja Netto'
-        ParentColor = False
-        ParentFont = False
-      end
-      object Label8: TLabel
-        Left = 250
-        Height = 20
-        Top = 10
-        Width = 40
-        Anchors = [akTop, akRight]
-        Caption = 'I próg'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditPensjaNetto1: TEdit
-        Left = 300
-        Height = 28
-        Top = 4
-        Width = 115
-        Alignment = taRightJustify
-        Anchors = [akTop, akRight]
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 0
-        Text = '0'
-      end
-      object Label10: TLabel
-        Left = 442
-        Height = 20
-        Top = 10
-        Width = 44
-        Anchors = [akTop, akRight]
-        Caption = 'II próg'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditPensjaNetto2: TEdit
-        Left = 496
-        Height = 28
-        Top = 4
-        Width = 115
-        Alignment = taRightJustify
-        Anchors = [akTop, akRight]
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 1
-        Text = '0'
-      end
-      object Label5: TLabel
-        Left = 10
-        Height = 20
-        Top = 42
-        Width = 147
-        Caption = 'Dodatek motywacyjny'
-        ParentColor = False
-        ParentFont = False
-      end
-      object Label9: TLabel
-        Left = 250
-        Height = 20
-        Top = 42
-        Width = 40
-        Anchors = [akTop, akRight]
-        Caption = 'I próg'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditDodatekNetto1: TEdit
-        Left = 300
-        Height = 28
-        Top = 36
-        Width = 115
-        Alignment = taRightJustify
-        Anchors = [akTop, akRight]
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 2
-        Text = '0'
-      end
-      object Label11: TLabel
-        Left = 442
-        Height = 20
-        Top = 42
-        Width = 44
-        Anchors = [akTop, akRight]
-        Caption = 'II próg'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditDodatekNetto2: TEdit
-        Left = 496
-        Height = 28
-        Top = 36
-        Width = 115
-        Alignment = taRightJustify
-        Anchors = [akTop, akRight]
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 3
-        Text = '0'
-      end
-      object LabelRazemNetto: TLabel
-        Left = 10
-        Height = 20
-        Top = 74
-        Width = 85
-        Caption = 'Razem netto'
-        ParentColor = False
-        ParentFont = False
-      end
-      object LabelRazem1: TLabel
-        Left = 250
-        Height = 20
-        Top = 74
-        Width = 40
-        Anchors = [akTop, akRight]
-        Caption = 'I próg'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditRazemNetto1: TEdit
-        Left = 300
-        Height = 28
-        Top = 68
-        Width = 115
-        Alignment = taRightJustify
-        Anchors = [akTop, akRight]
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 4
-        Text = '0'
-      end
-      object LabelRazem2: TLabel
-        Left = 442
-        Height = 20
-        Top = 74
-        Width = 44
-        Anchors = [akTop, akRight]
-        Caption = 'II próg'
-        ParentColor = False
-        ParentFont = False
-      end
-      object EditRazemNetto2: TEdit
-        Left = 496
-        Height = 28
-        Top = 68
-        Width = 115
-        Alignment = taRightJustify
-        Anchors = [akTop, akRight]
-        ParentFont = False
-        ReadOnly = True
-        TabStop = False
-        TabOrder = 5
-        Text = '0'
+        object GroupBoxZakresOkres: TGroupBox
+          Left = 0
+          Height = 64
+          Top = 0
+          Width = 672
+          Align = alTop
+          Caption = 'Zakres obliczeń'
+          ClientHeight = 39
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          object LabelZakresOd: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 82
+            Caption = 'Od miesiąca'
+            ParentColor = False
+            ParentFont = False
+          end
+          object ComboBoxZakresMiesOd: TComboBox
+            Left = 102
+            Height = 28
+            Top = 4
+            Width = 132
+            ItemHeight = 20
+            ItemIndex = 0
+            Items.Strings = (
+              '01 - Styczeń'
+              '02 - Luty'
+              '03 - Marzec'
+              '04 - Kwiecień'
+              '05 - Maj'
+              '06 - Czerwiec'
+              '07 - Lipiec'
+              '08 - Sierpień'
+              '09 - Wrzesień'
+              '10 - Październik'
+              '11 - Listopad'
+              '12 - Grudzień'
+            )
+            ParentFont = False
+            Style = csDropDownList
+            TabOrder = 0
+          end
+          object SpinEditZakresRokOd: TSpinEdit
+            Left = 240
+            Height = 28
+            Top = 4
+            Width = 74
+            MaxValue = 2100
+            MinValue = 2000
+            ParentFont = False
+            TabOrder = 1
+            Value = 2026
+          end
+          object LabelZakresDo: TLabel
+            Left = 330
+            Height = 20
+            Top = 10
+            Width = 81
+            Caption = 'Do miesiąca'
+            ParentColor = False
+            ParentFont = False
+          end
+          object ComboBoxZakresMiesDo: TComboBox
+            Left = 420
+            Height = 28
+            Top = 4
+            Width = 132
+            ItemHeight = 20
+            ItemIndex = 0
+            Items.Strings = (
+              '01 - Styczeń'
+              '02 - Luty'
+              '03 - Marzec'
+              '04 - Kwiecień'
+              '05 - Maj'
+              '06 - Czerwiec'
+              '07 - Lipiec'
+              '08 - Sierpień'
+              '09 - Wrzesień'
+              '10 - Październik'
+              '11 - Listopad'
+              '12 - Grudzień'
+            )
+            ParentFont = False
+            Style = csDropDownList
+            TabOrder = 2
+          end
+          object SpinEditZakresRokDo: TSpinEdit
+            Left = 558
+            Height = 28
+            Top = 4
+            Width = 74
+            MaxValue = 2100
+            MinValue = 2000
+            ParentFont = False
+            TabOrder = 3
+            Value = 2026
+          end
+        end
+        object GroupBoxZakresDane: TGroupBox
+          Left = 0
+          Height = 172
+          Top = 64
+          Width = 672
+          Align = alTop
+          Caption = 'Podstawa wyliczenia'
+          ClientHeight = 147
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 1
+          object LabelZakresPensja: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 90
+            Caption = 'Pensja brutto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresPensjaBrutto: TEdit
+            Left = 280
+            Height = 28
+            Top = 4
+            Width = 130
+            Alignment = taRightJustify
+            OnExit = PustyStringNaZero
+            ParentFont = False
+            TabOrder = 0
+            Text = '0'
+          end
+          object LabelZakresDodatek: TLabel
+            Left = 10
+            Height = 20
+            Top = 42
+            Width = 232
+            Caption = 'Dodatek motywacyjny (25+) brutto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object ComboBoxZakresDodatek: TComboBox
+            Left = 280
+            Height = 28
+            Top = 36
+            Width = 130
+            ItemHeight = 20
+            ItemIndex = 0
+            Items.Strings = (
+              '0'
+              '1500'
+              '2500'
+            )
+            OnExit = PustyStringNaZero
+            ParentFont = False
+            TabOrder = 1
+            Text = '0'
+          end
+          object LabelZakresL4Dni: TLabel
+            Left = 10
+            Height = 20
+            Top = 74
+            Width = 74
+            Caption = 'Ilość dni L4'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresL4Dni: TEdit
+            Left = 160
+            Height = 28
+            Top = 68
+            Width = 110
+            Alignment = taRightJustify
+            NumbersOnly = True
+            OnExit = EditL4DniExit
+            ParentFont = False
+            TabOrder = 2
+            Text = '0'
+          end
+          object ButtonZakresKalendarz: TButton
+            Left = 280
+            Height = 28
+            Hint = 'Otwórz kalendarz do wyliczenia liczby dni L4'
+            Top = 68
+            Width = 130
+            Caption = 'Z kalendarza...'
+            OnClick = ButtonZakresKalendarzClick
+            ParentFont = False
+            ParentShowHint = False
+            ShowHint = True
+            TabOrder = 3
+          end
+          object ButtonZakresOblicz: TButton
+            Left = 10
+            Height = 32
+            Hint = 'Oblicz wypłatę dla zakresu miesięcy'
+            Top = 106
+            Width = 486
+            Anchors = [akTop, akLeft, akRight]
+            Caption = 'Oblicz zakres'
+            OnClick = ButtonZakresObliczClick
+            TabOrder = 4
+          end
+          object ButtonZakresWyczysc: TButton
+            Left = 504
+            Height = 32
+            Hint = 'Wyczyść dane'
+            Top = 106
+            Width = 154
+            Anchors = [akTop, akRight]
+            Caption = 'Wyczyść dane'
+            Font.Style = [fsBold]
+            OnClick = ButtonZakresWyczyscClick
+            ParentFont = False
+            TabOrder = 5
+          end
+        end
+        object GroupBoxZakresPotracenia: TGroupBox
+          Left = 0
+          Height = 130
+          Top = 236
+          Width = 672
+          Align = alTop
+          Caption = 'Podsumowanie L4 (cały zakres)'
+          ClientHeight = 105
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 2
+          object LabelZakresMiesiecy: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 114
+            Caption = 'Liczba miesięcy'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresMiesiecy: TEdit
+            Left = 160
+            Height = 28
+            Top = 4
+            Width = 80
+            Alignment = taRightJustify
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 0
+            Text = '0'
+          end
+          object LabelZakresDniL4: TLabel
+            Left = 280
+            Height = 20
+            Top = 10
+            Width = 96
+            Caption = 'Łącznie dni L4'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresDniL4: TEdit
+            Left = 400
+            Height = 28
+            Top = 4
+            Width = 90
+            Alignment = taRightJustify
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 1
+            Text = '0'
+          end
+          object LabelZakresPotrPensja: TLabel
+            Left = 10
+            Height = 20
+            Top = 42
+            Width = 165
+            Caption = 'Suma potrąceń z pensji'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresPotrPensjaBrutto: TEdit
+            Left = 264
+            Height = 28
+            Top = 36
+            Width = 130
+            Alignment = taRightJustify
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 2
+            Text = '0'
+          end
+          object LabelZakresPotrDodatek: TLabel
+            Left = 10
+            Height = 20
+            Top = 74
+            Width = 177
+            Caption = 'Suma potrąceń z dodatku'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresPotrDodatekBrutto: TEdit
+            Left = 264
+            Height = 28
+            Top = 68
+            Width = 130
+            Alignment = taRightJustify
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 3
+            Text = '0'
+          end
+        end
+        object GroupBoxZakresNetto: TGroupBox
+          Left = 0
+          Height = 130
+          Top = 366
+          Width = 672
+          Align = alTop
+          Caption = 'Suma wypłat Netto (cały zakres)'
+          ClientHeight = 105
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 3
+          object LabelZakresPensjaNetto: TLabel
+            Left = 10
+            Height = 20
+            Top = 10
+            Width = 83
+            Caption = 'Pensja Netto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object LabelZakresPensja1: TLabel
+            Left = 262
+            Height = 20
+            Top = 10
+            Width = 40
+            Anchors = [akTop, akRight]
+            Caption = 'I próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresPensjaNetto1: TEdit
+            Left = 312
+            Height = 28
+            Top = 4
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 0
+            Text = '0'
+          end
+          object LabelZakresPensja2: TLabel
+            Left = 454
+            Height = 20
+            Top = 10
+            Width = 44
+            Anchors = [akTop, akRight]
+            Caption = 'II próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresPensjaNetto2: TEdit
+            Left = 508
+            Height = 28
+            Top = 4
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 1
+            Text = '0'
+          end
+          object LabelZakresDodatekNetto: TLabel
+            Left = 10
+            Height = 20
+            Top = 42
+            Width = 147
+            Caption = 'Dodatek motywacyjny'
+            ParentColor = False
+            ParentFont = False
+          end
+          object LabelZakresDodatek1: TLabel
+            Left = 262
+            Height = 20
+            Top = 42
+            Width = 40
+            Anchors = [akTop, akRight]
+            Caption = 'I próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresDodatekNetto1: TEdit
+            Left = 312
+            Height = 28
+            Top = 36
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 2
+            Text = '0'
+          end
+          object LabelZakresDodatek2: TLabel
+            Left = 454
+            Height = 20
+            Top = 42
+            Width = 44
+            Anchors = [akTop, akRight]
+            Caption = 'II próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresDodatekNetto2: TEdit
+            Left = 508
+            Height = 28
+            Top = 36
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 3
+            Text = '0'
+          end
+          object LabelZakresRazemNetto: TLabel
+            Left = 10
+            Height = 20
+            Top = 74
+            Width = 85
+            Caption = 'Razem netto'
+            ParentColor = False
+            ParentFont = False
+          end
+          object LabelZakresRazem1: TLabel
+            Left = 262
+            Height = 20
+            Top = 74
+            Width = 40
+            Anchors = [akTop, akRight]
+            Caption = 'I próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresRazemNetto1: TEdit
+            Left = 312
+            Height = 28
+            Top = 68
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 4
+            Text = '0'
+          end
+          object LabelZakresRazem2: TLabel
+            Left = 454
+            Height = 20
+            Top = 74
+            Width = 44
+            Anchors = [akTop, akRight]
+            Caption = 'II próg'
+            ParentColor = False
+            ParentFont = False
+          end
+          object EditZakresRazemNetto2: TEdit
+            Left = 508
+            Height = 28
+            Top = 68
+            Width = 115
+            Alignment = taRightJustify
+            Anchors = [akTop, akRight]
+            ParentFont = False
+            ReadOnly = True
+            TabStop = False
+            TabOrder = 5
+            Text = '0'
+          end
+        end
+        object GroupBoxZakresMiesiace: TGroupBox
+          Left = 0
+          Height = 178
+          Top = 496
+          Width = 672
+          Align = alTop
+          Caption = 'Rozbicie na miesiące'
+          ClientHeight = 153
+          ClientWidth = 668
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 4
+          object StringGridZakres: TStringGrid
+            Left = 6
+            Height = 141
+            Top = 6
+            Width = 656
+            Align = alClient
+            BorderSpacing.Around = 6
+            ColCount = 6
+            FixedCols = 0
+            Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goSmoothScroll]
+            ParentFont = False
+            RowCount = 1
+            TabOrder = 0
+          end
+        end
       end
     end
   end
@@ -367,11 +936,11 @@ object Form1: TForm1
     Left = 0
     Height = 29
     Hint = 'Podwójne kliknięcie otwiera stronę wydań na GitHub'
-    Top = 399
-    Width = 660
+    Top = 707
+    Width = 680
     Panels = <    
       item
-        Width = 650
+        Width = 670
       end>
     ParentShowHint = False
     SimplePanel = False

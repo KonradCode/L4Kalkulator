@@ -1,0 +1,103 @@
+object FormZakresDni: TFormZakresDni
+  Left = 480
+  Height = 390
+  Top = 240
+  Width = 640
+  BorderStyle = bsDialog
+  Caption = 'Wylicz dni L4 z kalendarza'
+  ClientHeight = 390
+  ClientWidth = 640
+  DesignTimePPI = 120
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  LCLVersion = '2.2.6.0'
+  object GroupBoxOd: TGroupBox
+    Left = 10
+    Height = 264
+    Top = 10
+    Width = 304
+    Caption = 'Data początku L4'
+    ClientHeight = 239
+    ClientWidth = 300
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 0
+    object CalendarOd: TCalendar
+      Left = 4
+      Height = 231
+      Top = 4
+      Width = 292
+      Align = alClient
+      BorderSpacing.Around = 4
+      DateTime = 46000
+      DisplaySettings = [dsShowHeadings, dsShowDayNames, dsShowWeekNumbers]
+      OnChange = CalendarChange
+      TabOrder = 0
+    end
+  end
+  object GroupBoxDo: TGroupBox
+    Left = 326
+    Height = 264
+    Top = 10
+    Width = 304
+    Caption = 'Data końca L4'
+    ClientHeight = 239
+    ClientWidth = 300
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    object CalendarDo: TCalendar
+      Left = 4
+      Height = 231
+      Top = 4
+      Width = 292
+      Align = alClient
+      BorderSpacing.Around = 4
+      DateTime = 46000
+      DisplaySettings = [dsShowHeadings, dsShowDayNames, dsShowWeekNumbers]
+      OnChange = CalendarChange
+      TabOrder = 0
+    end
+  end
+  object LabelPodsumowanie: TLabel
+    Left = 12
+    Height = 20
+    Top = 286
+    Width = 616
+    AutoSize = False
+    Caption = 'Wybrany okres: – | Liczba dni L4: 1'
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+  end
+  object CheckBoxUstawMiesiace: TCheckBox
+    Left = 12
+    Height = 24
+    Top = 314
+    Width = 380
+    Caption = 'Ustaw również zakres miesięcy na podstawie wybranych dat'
+    Checked = True
+    State = cbChecked
+    TabOrder = 2
+  end
+  object ButtonZastosuj: TButton
+    Left = 416
+    Height = 32
+    Top = 346
+    Width = 102
+    Caption = 'Zastosuj'
+    Default = True
+    ModalResult = 1
+    TabOrder = 3
+  end
+  object ButtonAnuluj: TButton
+    Left = 528
+    Height = 32
+    Top = 346
+    Width = 102
+    Cancel = True
+    Caption = 'Anuluj'
+    ModalResult = 2
+    TabOrder = 4
+  end
+end

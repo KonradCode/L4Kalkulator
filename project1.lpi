@@ -22,7 +22,7 @@
       <MajorVersionNr Value="1"/>
       <MinorVersionNr Value="1"/>
       <RevisionNr Value="1"/>
-      <BuildNr Value="12"/>
+      <BuildNr Value="13"/>
       <Language Value="0415"/>
       <StringTable Comments="aktualizacje https://github.com/KonradCode/L4Kalkulator/releases" CompanyName="KonradCode" ProductName="L4 Kalkulator" ProductVersion="1.1"/>
     </VersionInfo>
@@ -173,6 +173,13 @@
       <Unit>
         <Filename Value="wersja.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="oknozakresdni.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormZakresDni"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit>
     </Units>
   </ProjectOptions>

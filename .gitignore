@@ -73,6 +73,14 @@ lib/
 starocie/
 *.lps
 
+# Artefakty kompilacji Lazarus / Free Pascal oraz lokalny cache narzędzi
+*.dbg
+*.ppu
+*.or
+*.compiled
+*.bak
+.lazbuild.local
+
 
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss
 modules/
